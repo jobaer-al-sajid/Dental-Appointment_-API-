@@ -1,0 +1,14 @@
+bin/
+obj/
+.vs/
+Debug/
+Release/
+publish/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.slnLaunch.user
+.idea/
+.vscode/
+*.log
