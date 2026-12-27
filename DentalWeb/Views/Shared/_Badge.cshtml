@@ -1,0 +1,12 @@
+﻿@model string
+@{
+    var cls = Model switch
+    {
+        "Pending" => "warning text-dark",
+        "Confirmed" => "primary",
+        "Completed" => "success",
+        "Cancelled" => "danger",
+        _ => "secondary"
+    };
+}
+<span class="badge bg-@cls">@Model</span>

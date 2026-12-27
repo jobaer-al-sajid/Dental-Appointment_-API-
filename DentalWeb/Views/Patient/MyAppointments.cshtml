@@ -1,0 +1,42 @@
+﻿@model List<AppointmentVm>
+@{
+    ViewData["Title"] = "My Appointments";
+}
+
+<div class="d-flex justify-content-between mb-3">
+    <h2>My Appointments</h2>
+    <a class="btn btn-primary" asp-action="Book">+ New Booking</a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Ekhono kono appointment nai.</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead><tr><th>Date</th><th>Time</th><th>Doctor</th><th>Service</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+                @foreach (var a in Model)
+                {
+                    <tr>
+                        <td>@a.AppointmentDate.ToString("dd MMM yyyy")</td>
+                        <td>@DateTime.Today.Add(a.StartTime).ToString("hh:mm tt")</td>
+                        <td>Dr. @a.DoctorName</td>
+                        <td>@a.ServiceName</td>
+                        <td><partial name="_Badge" model="a.Status" /></td>
+                        <td>
+                            @if (a.Status == "Pending" || a.Status == "Confirmed")
+                            {
+                                <form asp-action="Cancel" asp-route-id="@a.Id" method="post" onsubmit="return confirm('Cancel korbe?');">
+                                    <button class="btn btn-sm btn-outline-danger">Cancel</button>
+                                </form>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

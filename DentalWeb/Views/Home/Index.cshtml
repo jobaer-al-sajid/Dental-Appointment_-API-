@@ -1,0 +1,75 @@
+﻿@model HomeVm
+@{
+    ViewData["Title"] = "Home";
+}
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-warning">@ViewBag.Error</div>
+}
+
+<div class="p-5 mb-4 bg-light rounded-3 text-center">
+    <h1 class="display-5 fw-bold">Apnar Hasi, Amader Dayitto</h1>
+    <p class="lead">Experienced doctor, modern treatment, ar ghore boshei online appointment.</p>
+    @if (User.IsInRole("Patient"))
+    {
+        <a class="btn btn-primary btn-lg" asp-controller="Patient" asp-action="Book">Book Appointment</a>
+    }
+    else if (!User.Identity!.IsAuthenticated)
+    {
+        <a class="btn btn-primary btn-lg" asp-controller="Account" asp-action="Register">Signup kore Book koro</a>
+        <a class="btn btn-outline-primary btn-lg" asp-controller="Account" asp-action="Login">Login</a>
+    }
+</div>
+
+<div class="row text-center mb-5">
+    <div class="col-md-3"><h5>24/7 Online Booking</h5><p class="text-muted">Jekono shomoy slot dekhe book koro</p></div>
+    <div class="col-md-3"><h5>Expert Doctors</h5><p class="text-muted">Specialist dantar doctor</p></div>
+    <div class="col-md-3"><h5>Clear Pricing</h5><p class="text-muted">Age theke fee ar price jano</p></div>
+    <div class="col-md-3"><h5>Track Appointment</h5><p class="text-muted">Pending, Confirmed, Completed</p></div>
+</div>
+
+<h3 class="mb-3">Amader Services</h3>
+<div class="row mb-5">
+    @foreach (var s in Model.Services)
+    {
+        <div class="col-md-4 mb-3">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">@s.Name</h5>
+                    <p class="card-text text-muted">@s.Description</p>
+                </div>
+                <div class="card-footer fw-bold">৳ @s.Price.ToString("N0")</div>
+            </div>
+        </div>
+    }
+</div>
+
+<h3 class="mb-3">Amader Doctors</h3>
+<div class="row">
+    @foreach (var d in Model.Doctors)
+    {
+        <div class="col-md-4 mb-3">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Dr. @d.FullName</h5>
+                    <h6 class="text-primary">@d.Specialization</h6>
+                    <p class="mb-1 text-muted">@d.Qualification</p>
+                    <p class="mb-1">Shomoy: @DateTime.Today.Add(d.AvailableFrom).ToString("hh:mm tt") - @DateTime.Today.Add(d.AvailableTo).ToString("hh:mm tt")</p>
+                    <p class="mb-1 fw-bold">Fee: ৳ @d.Fee.ToString("N0")</p>
+                    <p class="small text-muted">@d.Bio</p>
+                </div>
+                <div class="card-footer">
+                    @if (User.IsInRole("Patient"))
+                    {
+                        <a class="btn btn-sm btn-primary" asp-controller="Patient" asp-action="Book" asp-route-doctorId="@d.Id">Book</a>
+                    }
+                    else if (!User.Identity!.IsAuthenticated)
+                    {
+                        <a class="btn btn-sm btn-outline-primary" asp-controller="Account" asp-action="Login">Login kore book koro</a>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+</div>

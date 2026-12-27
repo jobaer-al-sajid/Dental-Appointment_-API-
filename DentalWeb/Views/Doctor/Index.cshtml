@@ -1,0 +1,49 @@
+﻿@model List<AppointmentVm>
+@{
+    ViewData["Title"] = "Doctor Portal";
+    var todayCount = Model.Count(a => a.AppointmentDate.Date == DateTime.Today && a.Status != "Cancelled");
+    var pending = Model.Count(a => a.Status == "Pending");
+}
+
+<h2>Doctor Portal</h2>
+<div class="row mb-3">
+    <div class="col-md-3"><div class="card text-bg-primary"><div class="card-body"><h3>@todayCount</h3>Aajker Appointment</div></div></div>
+    <div class="col-md-3"><div class="card text-bg-warning"><div class="card-body"><h3>@pending</h3>Pending</div></div></div>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped align-middle">
+        <thead><tr><th>Date</th><th>Time</th><th>Patient</th><th>Phone</th><th>Service</th><th>Note</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody>
+            @foreach (var a in Model)
+            {
+                <tr class="@(a.AppointmentDate.Date == DateTime.Today ? "table-info" : "")">
+                    <td>@a.AppointmentDate.ToString("dd MMM yyyy")</td>
+                    <td>@DateTime.Today.Add(a.StartTime).ToString("hh:mm tt")</td>
+                    <td>@a.PatientName</td>
+                    <td>@a.PatientPhone</td>
+                    <td>@a.ServiceName</td>
+                    <td>@a.Notes</td>
+                    <td><partial name="_Badge" model="a.Status" /></td>
+                    <td>
+                        <form asp-action="SetStatus" method="post" class="d-flex gap-1">
+                            <input type="hidden" name="id" value="@a.Id" />
+                            @if (a.Status == "Pending")
+                            {
+                                <button name="status" value="Confirmed" class="btn btn-sm btn-primary">Confirm</button>
+                            }
+                            @if (a.Status == "Confirmed")
+                            {
+                                <button name="status" value="Completed" class="btn btn-sm btn-success">Complete</button>
+                            }
+                            @if (a.Status == "Pending" || a.Status == "Confirmed")
+                            {
+                                <button name="status" value="Cancelled" class="btn btn-sm btn-outline-danger">Cancel</button>
+                            }
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

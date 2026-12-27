@@ -1,0 +1,22 @@
+﻿@model List<PatientVm>
+@{
+    ViewData["Title"] = "Patients";
+}
+
+<h2>Patients (@Model.Count)</h2>
+<table class="table table-striped">
+    <thead><tr><th>#</th><th>Name</th><th>Username</th><th>Phone</th><th>Email</th><th>Joined</th></tr></thead>
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>@p.Id</td>
+                <td>@p.FullName</td>
+                <td>@p.Username</td>
+                <td>@p.Phone</td>
+                <td>@p.Email</td>
+                <td>@p.CreatedAt.ToString("dd MMM yyyy")</td>
+            </tr>
+        }
+    </tbody>
+</table>

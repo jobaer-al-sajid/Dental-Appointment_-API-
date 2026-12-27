@@ -1,0 +1,79 @@
+﻿@model CreateDoctorVm
+@{
+    ViewData["Title"] = "Doctor Account";
+}
+
+<h2>Doctor Account Kholo</h2>
+<p class="text-muted">Ekhane deya username ar password doctor ke dite hobe.</p>
+
+<form asp-action="CreateDoctor" method="post" class="col-md-8">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <h5>Login Info</h5>
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label asp-for="Username" class="form-label"></label>
+            <input asp-for="Username" class="form-control" /><span asp-validation-for="Username" class="text-danger"></span>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label asp-for="Password" class="form-label"></label>
+            <input asp-for="Password" type="text" class="form-control" /><span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+    </div>
+
+    <h5>Doctor Info</h5>
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label asp-for="FullName" class="form-label"></label>
+            <input asp-for="FullName" class="form-control" /><span asp-validation-for="FullName" class="text-danger"></span>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label asp-for="Specialization" class="form-label"></label>
+            <input asp-for="Specialization" class="form-control" placeholder="Orthodontist, Endodontist..." /><span asp-validation-for="Specialization" class="text-danger"></span>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label asp-for="Qualification" class="form-label"></label>
+            <input asp-for="Qualification" class="form-control" placeholder="BDS, MDS" />
+        </div>
+        <div class="col-md-6 mb-3">
+            <label asp-for="Fee" class="form-label"></label>
+            <input asp-for="Fee" class="form-control" /><span asp-validation-for="Fee" class="text-danger"></span>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label asp-for="Phone" class="form-label"></label>
+            <input asp-for="Phone" class="form-control" />
+        </div>
+        <div class="col-md-6 mb-3">
+            <label asp-for="Email" class="form-label"></label>
+            <input asp-for="Email" class="form-control" />
+        </div>
+    </div>
+
+    <h5>Chamber Shomoy</h5>
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <label asp-for="AvailableFrom" class="form-label"></label>
+            <input asp-for="AvailableFrom" type="time" class="form-control" />
+        </div>
+        <div class="col-md-4 mb-3">
+            <label asp-for="AvailableTo" class="form-label"></label>
+            <input asp-for="AvailableTo" type="time" class="form-control" />
+        </div>
+        <div class="col-md-4 mb-3">
+            <label asp-for="SlotMinutes" class="form-label"></label>
+            <input asp-for="SlotMinutes" class="form-control" /><span asp-validation-for="SlotMinutes" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Bio" class="form-label"></label>
+        <textarea asp-for="Bio" class="form-control" rows="3"></textarea>
+    </div>
+
+    <button class="btn btn-success">Account Toiri Koro</button>
+    <a asp-action="Doctors" class="btn btn-secondary">Back</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

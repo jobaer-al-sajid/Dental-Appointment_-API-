@@ -1,0 +1,16 @@
+﻿@model DashboardVm
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<h2>Admin Dashboard</h2>
+<div class="row mb-4">
+    <div class="col-md-3 mb-2"><div class="card text-bg-primary"><div class="card-body"><h2>@Model.Doctors</h2>Doctors</div></div></div>
+    <div class="col-md-3 mb-2"><div class="card text-bg-success"><div class="card-body"><h2>@Model.Patients</h2>Patients</div></div></div>
+    <div class="col-md-3 mb-2"><div class="card text-bg-info"><div class="card-body"><h2>@Model.Today</h2>Aajker Appointment</div></div></div>
+    <div class="col-md-3 mb-2"><div class="card text-bg-warning"><div class="card-body"><h2>@Model.Pending</h2>Pending</div></div></div>
+</div>
+
+<a class="btn btn-primary" asp-action="CreateDoctor">+ Doctor Account Kholo</a>
+<a class="btn btn-outline-primary" asp-action="Appointments">Appointments</a>
+<a class="btn btn-outline-primary" asp-action="Services">Services</a>

@@ -1,0 +1,47 @@
+﻿@model List<DoctorVm>
+@{
+    ViewData["Title"] = "Doctors";
+}
+
+<div class="d-flex justify-content-between mb-3">
+    <h2>Doctors</h2>
+    <a class="btn btn-primary" asp-action="CreateDoctor">+ Notun Doctor</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped align-middle">
+        <thead><tr><th>Name</th><th>Username</th><th>Specialization</th><th>Fee</th><th>Shomoy</th><th>Status</th><th>Password Reset</th><th></th></tr></thead>
+        <tbody>
+            @foreach (var d in Model)
+            {
+                <tr>
+                    <td>Dr. @d.FullName<br /><small class="text-muted">@d.Phone</small></td>
+                    <td>@d.Username</td>
+                    <td>@d.Specialization</td>
+                    <td>৳@d.Fee.ToString("N0")</td>
+                    <td>@d.AvailableFrom.ToString(@"hh\:mm") - @d.AvailableTo.ToString(@"hh\:mm")<br /><small>@d.SlotMinutes min</small></td>
+                    <td>@if (d.IsActive) {
+                    <span class="badge bg-success">Active</span>
+                } else
+                {
+
+                    <span class="badge bg-secondary">Inactive</span>
+                }
+</td>
+                <td>
+                    <form asp-action="ResetPassword" method="post" class="d-flex gap-1">
+                        <input type="hidden" name="id" value="@d.Id" />
+                        <input name="newPassword" class="form-control form-control-sm" placeholder="New password" minlength="6" required />
+                        <button class="btn btn-sm btn-warning">Reset</button>
+                    </form>
+                </td>
+                <td>
+                    <form asp-action="ToggleDoctor" asp-route-id="@d.Id" method="post">
+                        <button class="btn btn-sm @(d.IsActive ? "btn-outline-danger" : "btn-outline-success")">@(d.IsActive ? "Deactivate" : "Activate")</button>
+                    </form>
+                </td>
+            </tr>
+                        }
+        </tbody>
+    </table>
+</div>

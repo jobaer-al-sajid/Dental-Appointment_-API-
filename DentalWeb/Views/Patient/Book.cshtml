@@ -1,0 +1,98 @@
+﻿@model BookVm
+@{
+    ViewData["Title"] = "Book Appointment";
+    var doctors = (List<DoctorVm>)ViewBag.Doctors;
+    var services = (List<ServiceVm>)ViewBag.Services;
+    var today = DateTime.Today.ToString("yyyy-MM-dd");
+}
+
+<h2>Appointment Book Koro</h2>
+
+<form asp-action="Book" method="post" class="col-md-8">
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Doctor</label>
+            <select asp-for="DoctorId" class="form-select">
+                <option value="0">-- Doctor select koro --</option>
+                @foreach (var d in doctors)
+                {
+                    <option value="@d.Id" selected="@(d.Id == Model.DoctorId)">
+                        Dr. @d.FullName - @d.Specialization (৳@d.Fee.ToString("N0"))
+                    </option>
+                }
+            </select>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Service</label>
+            <select asp-for="ServiceId" class="form-select">
+                <option value="0">-- Service select koro --</option>
+                @foreach (var s in services)
+                {
+                    <option value="@s.Id" selected="@(s.Id == Model.ServiceId)">@s.Name (৳@s.Price.ToString("N0"))</option>
+                }
+            </select>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Date</label>
+        <input asp-for="Date" type="date" min="@today" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Khali Slot (select koro)</label>
+        <div id="slots" class="border rounded p-2 bg-light"><span class="text-muted">Doctor ar date select koro</span></div>
+        <input type="hidden" asp-for="StartTime" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Shomossha / Note (optional)</label>
+        <textarea asp-for="Notes" class="form-control" rows="3"></textarea>
+    </div>
+
+    <button class="btn btn-success">Confirm Booking</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        const doc = document.getElementById("DoctorId");
+        const dt = document.getElementById("Date");
+        const box = document.getElementById("slots");
+        const hid = document.getElementById("StartTime");
+
+        function fmt(t) {
+            let [h, m] = t.split(":").map(Number);
+            const ap = h >= 12 ? "PM" : "AM";
+            h = h % 12 || 12;
+            return h + ":" + String(m).padStart(2, "0") + " " + ap;
+        }
+
+        async function loadSlots() {
+            hid.value = "";
+            if (doc.value === "0" || !dt.value) {
+                box.innerHTML = '<span class="text-muted">Doctor ar date select koro</span>';
+                return;
+            }
+            const res = await fetch(`/Patient/Slots?doctorId=${doc.value}&date=${dt.value}`);
+            const list = await res.json();
+            if (!list.length) {
+                box.innerHTML = '<span class="text-danger">Ei din e kono slot khali nai</span>';
+                return;
+            }
+            box.innerHTML = list.map(t =>
+                `<button type="button" class="btn btn-outline-primary m-1 slot" data-t="${t}">${fmt(t)}</button>`).join("");
+            box.querySelectorAll(".slot").forEach(b => b.onclick = () => {
+                box.querySelectorAll(".slot").forEach(x => x.classList.remove("active"));
+                b.classList.add("active");
+                hid.value = b.dataset.t;
+            });
+        }
+
+        doc.addEventListener("change", loadSlots);
+        dt.addEventListener("change", loadSlots);
+        loadSlots();
+    </script>
+}

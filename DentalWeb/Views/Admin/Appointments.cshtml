@@ -1,0 +1,42 @@
+﻿@model List<AppointmentVm>
+@{
+    ViewData["Title"] = "Appointments";
+}
+
+<h2>Shob Appointments</h2>
+<div class="table-responsive">
+    <table class="table table-striped align-middle">
+        <thead><tr><th>#</th><th>Date</th><th>Time</th><th>Patient</th><th>Doctor</th><th>Service</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody>
+            @foreach (var a in Model)
+            {
+                <tr>
+                    <td>@a.Id</td>
+                    <td>@a.AppointmentDate.ToString("dd MMM yyyy")</td>
+                    <td>@DateTime.Today.Add(a.StartTime).ToString("hh:mm tt")</td>
+                    <td>@a.PatientName<br /><small class="text-muted">@a.PatientPhone</small></td>
+                    <td>Dr. @a.DoctorName</td>
+                    <td>@a.ServiceName</td>
+                    <td><partial name="_Badge" model="a.Status" /></td>
+                    <td>
+                        <form asp-action="SetStatus" method="post" class="d-flex gap-1">
+                            <input type="hidden" name="id" value="@a.Id" />
+                            @if (a.Status == "Pending")
+                            {
+                                <button name="status" value="Confirmed" class="btn btn-sm btn-primary">Confirm</button>
+                            }
+                            @if (a.Status == "Confirmed")
+                            {
+                                <button name="status" value="Completed" class="btn btn-sm btn-success">Complete</button>
+                            }
+                            @if (a.Status == "Pending" || a.Status == "Confirmed")
+                            {
+                                <button name="status" value="Cancelled" class="btn btn-sm btn-outline-danger">Cancel</button>
+                            }
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

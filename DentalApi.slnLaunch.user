@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "DentalApi\\DentalApi.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "DentalWeb\\DentalWeb.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]
